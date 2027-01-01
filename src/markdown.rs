@@ -231,11 +231,7 @@ pub fn resolve_link(base: &Path, dest: &str) -> Option<(PathBuf, Option<String>)
     for component in joined.components() {
         match component {
             Component::Normal(c) => normalized.push(c),
-            Component::ParentDir => {
-                if !normalized.pop() {
-                    return None;
-                }
-            }
+            Component::ParentDir if !normalized.pop() => return None,
             _ => {}
         }
     }
